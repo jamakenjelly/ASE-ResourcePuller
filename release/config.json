@@ -1,0 +1,332 @@
+{
+  "ResourcePuller": {
+    "Enabled": true,
+    "DebugMode": false,
+    "Command": "/p",
+    "PullFolderName": "pull",
+    "RangeUnits": 6300.0,
+    "LookConeDegrees": 5.0,
+    "CooldownSeconds": 5,
+    "OnlyOwnTribe": true,
+    "PullFromDinos": true,
+    "ChatPrefix": "[ResourcePuller]",
+    "LogUses": true,
+    "GiveBlueprintCommand": "/bp",
+    "GiveBlueprintRequireAdmin": true,
+    "MaxCraftsPerPull": 0,
+    "ExcludedSourceNameFragments": [
+      "generator",
+      "turret"
+    ],
+    "NamedResourcePulls": [
+      {
+        "Command": "/metalingot",
+        "FolderName": "metalingot",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Metal.PrimalItemResource_Metal'",
+            "AmountPerUnit": 1
+          }
+        ]
+      },
+      {
+        "Command": "/charcoal",
+        "FolderName": "charcoal",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Wood.PrimalItemResource_Wood'",
+            "AmountPerUnit": 1
+          }
+        ]
+      },
+      {
+        "Command": "/gasball",
+        "FolderName": "gasball",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_CondensedGas.PrimalItemResource_CondensedGas'",
+            "AmountPerUnit": 1
+          }
+        ]
+      },
+      {
+        "Command": "/gasoline",
+        "FolderName": "gasoline",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Hide.PrimalItemResource_Hide'",
+            "AmountPerUnit": 5
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Oil.PrimalItemResource_Oil'",
+            "AmountPerUnit": 6
+          }
+        ]
+      },
+      {
+        "Command": "/scrapmetalingot",
+        "FolderName": "scrapmetalingot",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_ScrapMetal.PrimalItemResource_ScrapMetal'",
+            "AmountPerUnit": 1
+          }
+        ]
+      },
+      {
+        "Command": "/narcotic",
+        "FolderName": "narcotic",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemConsumable_Berry_Narcoberry.PrimalItemConsumable_Berry_Narcoberry'",
+            "AmountPerUnit": 20
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemConsumable_SpoiledMeat.PrimalItemConsumable_SpoiledMeat'",
+            "AmountPerUnit": 4
+          }
+        ]
+      },
+      {
+        "Command": "/sparkpowder",
+        "FolderName": "sparkpowder",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Stone.PrimalItemResource_Stone'",
+            "AmountPerUnit": 4
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Flint.PrimalItemResource_Flint'",
+            "AmountPerUnit": 8
+          }
+        ]
+      },
+      {
+        "Command": "/gunpowder",
+        "FolderName": "gunpowder",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Sparkpowder.PrimalItemResource_Sparkpowder'",
+            "AmountPerUnit": 4
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Charcoal.PrimalItemResource_Charcoal'",
+            "AmountPerUnit": 4
+          }
+        ]
+      },
+      {
+        "Command": "/cementingpaste",
+        "FolderName": "cementingpaste",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ChitinOrKeratin.PrimalItemResource_ChitinOrKeratin'",
+            "AmountPerUnit": 16
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Stone.PrimalItemResource_Stone'",
+            "AmountPerUnit": 32
+          }
+        ]
+      },
+      {
+        "Command": "/stimulant",
+        "FolderName": "stimulant",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemConsumable_Berry_Stimberry.PrimalItemConsumable_Berry_Stimberry'",
+            "AmountPerUnit": 20
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Sparkpowder.PrimalItemResource_Sparkpowder'",
+            "AmountPerUnit": 8
+          }
+        ]
+      },
+      {
+        "Command": "/bugrepellant",
+        "FolderName": "bugrepellant",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Pelt.PrimalItemResource_Pelt'",
+            "AmountPerUnit": 24
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemConsumable_Narcotic.PrimalItemConsumable_Narcotic'",
+            "AmountPerUnit": 8
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemConsumable_Veggie_Citronal.PrimalItemConsumable_Veggie_Citronal'",
+            "AmountPerUnit": 16
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemConsumable_Veggie_Rockarrot.PrimalItemConsumable_Veggie_Rockarrot'",
+            "AmountPerUnit": 16
+          }
+        ]
+      },
+      {
+        "Command": "/lesserantidote",
+        "FolderName": "lesserantidote",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_RareFlower.PrimalItemResource_RareFlower'",
+            "AmountPerUnit": 40
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_RareMushroom.PrimalItemResource_RareMushroom'",
+            "AmountPerUnit": 40
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_LeechBlood.PrimalItemResource_LeechBlood'",
+            "AmountPerUnit": 12
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemConsumable_Narcotic.PrimalItemConsumable_Narcotic'",
+            "AmountPerUnit": 4
+          }
+        ]
+      },
+      {
+        "Command": "/absorbentsubstrate",
+        "FolderName": "absorbentsubstrate",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_BlackPearl.PrimalItemResource_BlackPearl'",
+            "AmountPerUnit": 8
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Sap.PrimalItemResource_Sap'",
+            "AmountPerUnit": 8
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Oil.PrimalItemResource_Oil'",
+            "AmountPerUnit": 8
+          }
+        ]
+      },
+      {
+        "Command": "/flamethrowerammo",
+        "FolderName": "flamethrowerammo",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/ScorchedEarth/CoreBlueprints/Resources/PrimalItemResource_Propellant.PrimalItemResource_Propellant'",
+            "AmountPerUnit": 40
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Gasoline.PrimalItemResource_Gasoline'",
+            "AmountPerUnit": 40
+          }
+        ]
+      },
+      {
+        "Command": "/preservingsalt",
+        "FolderName": "preservingsalt",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/ScorchedEarth/CoreBlueprints/Resources/PrimalItemResource_RawSalt.PrimalItemResource_RawSalt'",
+            "AmountPerUnit": 8
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/ScorchedEarth/CoreBlueprints/Resources/PrimalItemResource_Sulfur.PrimalItemResource_Sulfur'",
+            "AmountPerUnit": 4
+          }
+        ]
+      },
+      {
+        "Command": "/mutagel",
+        "FolderName": "mutagel",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/Genesis2/CoreBlueprints/Environment/Mutagen/PrimalItemConsumable_Mutagen.PrimalItemConsumable_Mutagen'",
+            "AmountPerUnit": 4
+          }
+        ]
+      },
+      {
+        "Command": "/clay",
+        "FolderName": "clay",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/ScorchedEarth/CoreBlueprints/Resources/PrimalItemResource_Sand.PrimalItemResource_Sand'",
+            "AmountPerUnit": 8
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/ScorchedEarth/CoreBlueprints/Consumables/PrimalItemConsumable_CactusSap.PrimalItemConsumable_CactusSap'",
+            "AmountPerUnit": 4
+          }
+        ]
+      },
+      {
+        "Command": "/propellant",
+        "FolderName": "propellant",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/ScorchedEarth/CoreBlueprints/Resources/PrimalItemResource_Sulfur.PrimalItemResource_Sulfur'",
+            "AmountPerUnit": 4
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/ScorchedEarth/CoreBlueprints/Consumables/PrimalItemConsumable_CactusSap.PrimalItemConsumable_CactusSap'",
+            "AmountPerUnit": 4
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Oil.PrimalItemResource_Oil'",
+            "AmountPerUnit": 4
+          }
+        ]
+      },
+      {
+        "Command": "/gasolinegas",
+        "FolderName": "gasolinegas",
+        "Ingredients": [
+          {
+            "BlueprintPath": "Blueprint'/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_Gem_Fertile.PrimalItemResource_Gem_Fertile'",
+            "AmountPerUnit": 20
+          },
+          {
+            "BlueprintPath": "Blueprint'/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_Gas.PrimalItemResource_Gas'",
+            "AmountPerUnit": 20
+          }
+        ]
+      }
+    ],
+    "IgnoreResourcesPullFrom": {
+      "TekGenerator": [
+        "PrimalItemResource_Element"
+      ],
+      "TekReplicator": [
+        "PrimalItemResource_Element"
+      ],
+      "industrialforge": [
+        "PrimalItemResource_Gasoline"
+      ],
+      "industrialgrinder": [
+        "PrimalItemResource_Gasoline"
+      ],
+      "industrialgrill": [
+        "PrimalItemResource_Gasoline"
+      ],
+      "industrialcookingpot": [
+        "PrimalItemResource_Gasoline"
+      ],
+      "chemistrybench": [
+        "PrimalItemResource_Gasoline"
+      ],
+      "fabricator": [
+        "PrimalItemResource_Gasoline"
+      ]
+    },
+    "StopWhenTargetFull": true,
+    "MinFreeSlots": 0,
+    "ShowCapacityInMessage": true,
+    "AbsoluteMaxCrafts": 0,
+    "CraftBatchSize": 0,
+    "MaxBatchIterations": 200,
+    "UnmeasuredCraftCap": 1000,
+    "NamedPullsBatched": true,
+    "SlashPBatched": true,
+    "SlashPHalvingBackoff": true,
+    "NamedMaxCraftsPerPull": 0,
+    "ExcludeSameStructureType": true
+  }
+}

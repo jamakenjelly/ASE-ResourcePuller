@@ -1,0 +1,192 @@
+// Commands:
+//   /p <amount> - pulls the raw resources needed to craft <amount> of
+//        whatever blueprint/engram is sitting in a structure's "pull"
+//        folder (create it yourself once via ARK's own "New Folder"
+//        button in that structure's inventory - not auto-created; an
+//        earlier attempt at auto-creating it on every inventory-open was
+//        reverted after being confirmed as a real, live lag source, see
+//        the .cpp for the full story), from nearby owned structures and
+//        tamed dinos. Targets whichever structure's inventory you
+//        currently have open (walk up, hit E). If nothing is open right
+//        now, falls back to whichever container you're directly looking
+//        at instead. Defaults to 1 craft if no number is given ("/p"
+//        alone = 1). Reads the blueprint's actual per-craft resource
+//        requirements straight from the game. Best-effort, not all-or-
+//        nothing: pulls and deposits as much as it can find, even if
+//        that's short of the full amount needed. Command name follows
+//        "Command" below; folder name follows "PullFolderName".
+//   /bp <full blueprint path> - gives you a real, draggable printed
+//        Blueprint of any item straight into your own inventory, same
+//        path syntax as vanilla admin "cheat GFI", e.g.
+//        "/bp Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Weapons/PrimalItem_WeaponPike.PrimalItem_WeaponPike'".
+//        Exists because an engram sitting in a structure's own Crafting
+//        tab isn't a draggable item at all - only a printed Blueprint
+//        is - so there was previously no way to get something draggable
+//        into a "pull" folder without already owning a real blueprint
+//        drop. Command name follows "GiveBlueprintCommand" below.
+//   /metalingot, /charcoal, /gasball, /gasoline, /scrapmetalingot <amount> -
+//        a simpler, direct alternative to /p: each is hardwired to a
+//        fixed recipe instead of reading a blueprint's crafting
+//        requirements (see NamedResourcePulls below). No blueprint is
+//        ever placed in the folder - it only needs to exist (created
+//        once via ARK's own "New Folder" button) and can stay empty.
+//        "/charcoal 100" checks for a folder literally named "charcoal"
+//        in the structure you're accessing/looking at, then pulls 100
+//        Wood (1 Wood per unit) into it from nearby owned
+//        structures/dinos - same gather-then-deposit pipeline as /p.
+//        The number multiplies every ingredient in the recipe, e.g.
+//        "/gasoline 10" pulls 50 Hide + 60 Oil (5 Hide + 6 Oil per
+//        unit). Each command has its own folder name below - several
+//        commands can share the same folder if you want, but don't
+//        have to.
+{
+  "ResourcePuller": {
+    // Enables the plugin.
+    "Enabled": true,
+
+    // Logs extra detail. Actual pulls always log regardless of this - see
+    // LogUses below.
+    "DebugMode": false,
+
+    "Command": "/p",
+
+    // Name of the custom inventory folder you create yourself (a real
+    // vanilla ARK custom inventory folder, via its own "New Folder"
+    // button - not S+, and not auto-created). Drop a blueprint/engram in
+    // here for /p to read.
+    "PullFolderName": "pull",
+
+    // How far (Unreal units) around the target structure the nearby-
+    // source scan reaches, and how far the look-at fallback searches. A
+    // standard ARK foundation is ~300 units per side, so 6300 units is
+    // roughly a 21-foundation radius.
+    "RangeUnits": 6300.0,
+
+    // How narrow a cone around the player's exact look direction counts
+    // as "looking at" a container - only used as a fallback when nothing
+    // is currently open (see the /p description above). No line-of-
+    // sight/obstruction check - looking through a thin wall at a
+    // container just past it still counts.
+    "LookConeDegrees": 5.0,
+
+    // Minimum seconds between uses by the same player.
+    "CooldownSeconds": 60,
+
+    // Only your own tribe's containers/dinos can be targeted or pulled from.
+    "OnlyOwnTribe": true,
+
+    // Also pulls from owned tamed dinos' inventories (any dino with an
+    // inventory) within range, not just structures.
+    "PullFromDinos": true,
+
+    "ChatPrefix": "[ResourcePuller]",
+
+    // Logs every successful pull (steam ID, items, amount).
+    "LogUses": true,
+
+    // Chat command for /bp (see above) - restricted to admins by default
+    // (GiveBlueprintRequireAdmin) since it's equivalent to a scoped GFI.
+    "GiveBlueprintCommand": "/bp",
+    "GiveBlueprintRequireAdmin": true,
+
+    // Upper bound on how many complete crafts a single /p can pull, no
+    // matter how large a number the player types ("/p 1000" becomes "/p
+    // 20"). A high-quality blueprint's real per-craft cost can be
+    // enormous - a live example needed 10598 Hide, 5760 Fiber and 3456
+    // Chitin for ONE craft - so an unbounded pull can ask the plugin to
+    // move millions of resources in one command. The player is told when
+    // their number was capped, and can just run it again. Set to 0 for no
+    // limit. Does not affect the fixed-recipe named commands
+    // (/metalingot etc.), whose per-unit costs are small and known.
+    "MaxCraftsPerPull": 20,
+
+    // Whole structure types never pulled FROM at all (any resource,
+    // /p or named-recipe-command alike) - plain case-insensitive substrings
+    // matched against the source's full class name, not exact class
+    // names. Deliberately fragment-based rather than an exact match:
+    // this cluster's structures are modded (Structures Plus), so a
+    // guessed exact class name risks a wrong-name regression the same
+    // way FillTurret's turret/ammo-box filters briefly broke - a
+    // substring like "generator" matches any real generator
+    // Blueprint's full name regardless of its mod-specific prefix.
+    // Turrets don't need an entry here - they're already excluded as a
+    // source unconditionally via the real APrimalStructureTurret base
+    // class, which is exact-safe since every turret (vanilla or
+    // modded) inherits from it.
+    "ExcludedSourceNameFragments": [
+      "generator"
+    ],
+
+    // Each entry adds one command hardwired to a fixed recipe - see the
+    // description above. "FolderName" is the custom folder name that
+    // must already exist (created by hand, same as PullFolderName
+    // above, and can stay empty - no blueprint needed) in the target
+    // structure before this command will do anything. "Ingredients" is
+    // the fixed recipe: each entry's "BlueprintPath" is the real
+    // blueprint path of one raw material (resolved the first time that
+    // command is actually used, not at server start), and
+    // "AmountPerUnit" is how much of it is needed per 1 unit the player
+    // requests (multiplied by the amount typed after the command).
+    // Command/FolderName can be anything you like and don't need to
+    // match the resource's real name; multiple commands can share the
+    // same FolderName.
+    "NamedResourcePulls": [
+      {
+        "Command": "/metalingot",
+        "FolderName": "metalingot",
+        "Ingredients": [
+          { "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Metal.PrimalItemResource_Metal'", "AmountPerUnit": 1 }
+        ]
+      },
+      {
+        "Command": "/charcoal",
+        "FolderName": "charcoal",
+        "Ingredients": [
+          { "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Wood.PrimalItemResource_Wood'", "AmountPerUnit": 1 }
+        ]
+      },
+      {
+        "Command": "/gasball",
+        "FolderName": "gasball",
+        "Ingredients": [
+          { "BlueprintPath": "Blueprint'/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_CondensedGas.PrimalItemResource_CondensedGas'", "AmountPerUnit": 1 }
+        ]
+      },
+      {
+        "Command": "/gasoline",
+        "FolderName": "gasoline",
+        "Ingredients": [
+          { "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Hide.PrimalItemResource_Hide'", "AmountPerUnit": 5 },
+          { "BlueprintPath": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Oil.PrimalItemResource_Oil'", "AmountPerUnit": 6 }
+        ]
+      },
+      {
+        "Command": "/scrapmetalingot",
+        "FolderName": "scrapmetalingot",
+        "Ingredients": [
+          { "BlueprintPath": "Blueprint'/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_ScrapMetal.PrimalItemResource_ScrapMetal'", "AmountPerUnit": 1 }
+        ]
+      }
+    ],
+
+    // A resource is never pulled from a source (structure or dino) whose
+    // class name contains the key fragment, regardless of range or
+    // ownership - use this for fuel/consumables a structure needs for
+    // itself, e.g. never drain Element out of a Tek Generator or Tek
+    // Replicator, since that's running fuel, not spare stock. Both the
+    // source key and the resource fragments are plain case-insensitive
+    // substrings. For excluding a whole source type entirely (not just
+    // one resource), use ExcludedSourceNameFragments above instead.
+    // Turrets are always excluded both as a /p target (setting up a pull
+    // folder on one is pointless) and as a resource source, unconditionally
+    // via the real APrimalStructureTurret base class - no entry needed here.
+    "IgnoreResourcesPullFrom": {
+      "TekGenerator": [
+        "PrimalItemResource_Element"
+      ],
+      "TekReplicator": [
+        "PrimalItemResource_Element"
+      ]
+    }
+  }
+}

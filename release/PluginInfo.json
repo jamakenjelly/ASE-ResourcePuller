@@ -1,0 +1,6 @@
+{
+  "FullName": "ResourcePuller",
+  "Description": "Create a \"pull\" folder in a structure's inventory (ARK's own \"New Folder\" button), drop a blueprint/engram in it, then use /p <amount> - it pulls the raw resources needed to craft that many from nearby owned structures and tamed dinos into whichever structure you're currently accessing.",
+  "Version": 1.0,
+  "MinApiVersion": 3.56
+}
